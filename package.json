@@ -1,0 +1,12 @@
+{
+  "name": "algocircles",
+  "private": true,
+  "workspaces": ["server", "client", "eval"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "seed": "npm run seed -w server",
+    "eval": "npm run eval -w eval",
+    "typecheck": "npm run typecheck -w server"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}

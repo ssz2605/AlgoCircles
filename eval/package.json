@@ -1,0 +1,6 @@
+{
+  "name": "eval",
+  "private": true,
+  "type": "module",
+  "scripts": { "eval": "tsx run.ts" }
+}
