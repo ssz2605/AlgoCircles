@@ -11,3 +11,12 @@ export const SAMPLE_SEGMENTS = [
 ];
 
 export const SAMPLE_TRANSCRIPT = SAMPLE_SEGMENTS.map((s) => s.text).join(' ');
+
+export const COIN_CHANGE_SEGMENTS = [
+  { start: 0, end: 11, text: "Coin Change: given coin denominations and an amount, return the fewest coins that make the amount, or minus one if it's impossible." },
+  { start: 11, end: 26, text: "Greedy doesn't work, for example coins one, three, four and amount six: greedy takes four, one, one, but three plus three is better. So I went to DP." },
+  { start: 26, end: 44, text: "dp of i is the fewest coins to make amount i. dp of zero is zero, everything else starts at infinity. For each i, for each coin, dp of i is min of dp of i and dp of i minus coin plus one." },
+  { start: 44, end: 58, text: "At the end, if dp of amount is still infinity I return minus one. Time is amount times number of coins, space is O of amount." },
+  { start: 58, end: 66, text: "I think that's it, it passed on LeetCode." },
+];
+export const COIN_CHANGE_TRANSCRIPT = COIN_CHANGE_SEGMENTS.map((s) => s.text).join(' ');

@@ -2,6 +2,9 @@ import type { NextFunction, Request, Response } from 'express';
 import { z, type ZodType } from 'zod';
 import { isValidObjectId } from 'mongoose';
 import { identity } from '../services/identity.js';
+import { User } from '../models/User.js';
+
+const lastSeenWrite = new Map<string, number>();
 
 declare module 'express-serve-static-core' {
   interface Request {
@@ -20,6 +23,11 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction) {
   const claims = token ? identity.verifyToken(token) : null;
   if (!claims) return next(new HttpError(401, 'Not authenticated'));
   req.userId = claims.userId;
+  const now = Date.now();
+  if (now - (lastSeenWrite.get(claims.userId) ?? 0) > 60_000) {
+    lastSeenWrite.set(claims.userId, now);
+    void User.updateOne({ _id: claims.userId }, { lastSeenAt: new Date(now) }).catch(() => {});
+  }
   next();
 }
 

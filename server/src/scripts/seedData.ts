@@ -3,8 +3,8 @@ import { User } from '../models/User.js';
 import { Circle } from '../models/Circle.js';
 import { Session } from '../models/Session.js';
 import { Report } from '../models/Report.js';
-import { MOCK_VARIANTS, validateReport } from '../services/reportGen.js';
-import { SAMPLE_SEGMENTS, SAMPLE_TRANSCRIPT } from '../services/sampleTranscript.js';
+import { MOCK_COIN_CHANGE, MOCK_VARIANTS, validateReport } from '../services/reportGen.js';
+import { COIN_CHANGE_SEGMENTS, COIN_CHANGE_TRANSCRIPT, SAMPLE_SEGMENTS, SAMPLE_TRANSCRIPT } from '../services/sampleTranscript.js';
 
 export const DEMO_PASSWORD = 'demo1234';
 const day = 86_400_000;
@@ -33,9 +33,9 @@ export async function seedDemo() {
   });
 
   const past = [
-    { circle: graphs, teacher: aisha, title: 'Number of Islands', url: 'https://leetcode.com/problems/number-of-islands/', ago: 2, people: [aisha, ben, chen] },
-    { circle: graphs, teacher: ben, title: 'Course Schedule', url: 'https://leetcode.com/problems/course-schedule/', ago: 5, people: [aisha, ben] },
-    { circle: graphs, teacher: chen, title: 'Clone Graph', url: 'https://leetcode.com/problems/clone-graph/', ago: 9, people: [aisha, ben, chen] },
+    { circle: graphs, teacher: aisha, title: 'Number of Islands', url: 'https://leetcode.com/problems/number-of-islands/', ago: 0.1, people: [aisha, ben, chen] },
+    { circle: graphs, teacher: ben, title: 'Number of Islands', url: 'https://leetcode.com/problems/number-of-islands/', ago: 5, people: [aisha, ben] },
+    { circle: graphs, teacher: chen, title: 'Number of Islands', url: 'https://leetcode.com/problems/number-of-islands/', ago: 9, people: [aisha, ben, chen] },
     { circle: dp, teacher: ben, title: 'Coin Change', url: 'https://leetcode.com/problems/coin-change/', ago: 3, people: [aisha, ben] },
   ];
   for (const [i, p] of past.entries()) {
@@ -44,11 +44,11 @@ export async function seedDemo() {
       circle: p.circle._id, teacher: p.teacher._id, problemTitle: p.title, problemUrl: p.url,
       scheduledAt: at, startedAt: at, endedAt: new Date(at.getTime() + 35 * 60_000), status: 'ended',
       participants: p.people.map((u) => u._id), consents: p.people.map((u) => u._id),
-      transcript: { text: SAMPLE_TRANSCRIPT, segments: SAMPLE_SEGMENTS },
+      transcript: p.circle === dp ? { text: COIN_CHANGE_TRANSCRIPT, segments: COIN_CHANGE_SEGMENTS } : { text: SAMPLE_TRANSCRIPT, segments: SAMPLE_SEGMENTS },
     });
     const report = await Report.create({
       session: s._id, circle: p.circle._id, status: 'ready', stage: 'done', model: 'mock-report-v1',
-      ...validateReport(structuredClone(MOCK_VARIANTS[i % MOCK_VARIANTS.length])),
+      ...validateReport(structuredClone(p.circle === dp ? MOCK_COIN_CHANGE : MOCK_VARIANTS[i % MOCK_VARIANTS.length])),
     });
     s.report = report._id;
     await s.save();

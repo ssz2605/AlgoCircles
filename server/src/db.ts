@@ -12,13 +12,15 @@ export async function connectDb() {
     const { MongoMemoryServer } = await import('mongodb-memory-server');
     fs.mkdirSync('.data', { recursive: true });
     mem = await MongoMemoryServer.create({ instance: { dbPath: '.data', storageEngine: 'wiredTiger' } });
-    uri = mem.getUri('algocircles');
+    uri = mem.getUri('chalk');
   }
   await mongoose.connect(uri);
   return uri;
 }
 
 export async function disconnectDb() {
+  // Flush to disk first: the embedded mongod can be killed hard on stop (Windows).
+  if (mem) await mongoose.connection.db?.admin().command({ fsync: 1 }).catch(() => {});
   await mongoose.disconnect();
   await mem?.stop({ doCleanup: false });
 }

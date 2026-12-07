@@ -1,53 +1,39 @@
-# AlgoCircles: progress
+# chalk: progress
 
-## Phases
+Formerly "AlgoCircles". Renamed to **chalk**, with every reference to an external platform removed.
+
+## Status: all 4 phases done
 1. [x] Server + mock pipeline + seed + eval
-2. [ ] Report UI (client scaffold: Vite+React+TS+Tailwind+Framer+lucide; theme; Report page w/ score ring, sub-bars, strengths/gaps, follow-ups, transcript, share; polling)
-3. [ ] Auth + circles (server: /api/circles CRUD, invite/join/approve/reject, max 6, sessions create/list, consistency view; ProgressProvider interface; client: landing, login/signup, dashboard, circle page)
-4. [ ] Room + polish (LiveKit token route, room UI, consent gate, teacher-track MediaRecorder upload, mock room w/ "Upload recording"; skeletons, toasts, responsive, README)
+2. [x] Report UI (score ring, sub-bars, strengths/gaps, follow-ups, transcript, share, polling)
+3. [x] Auth + circles (create, invite, join request, approve/reject, max 6, schedule, consistency, dashboard)
+4. [x] Room (LiveKit or mock, consent gate, teacher recording + upload, timer, mute) + polish
 
-## Next exact step
-Phase 2: scaffold `client/` (Vite react-ts) with Tailwind, a `/api` proxy to :4000, then `ReportPage` that calls `GET /api/reports/:id` and `GET /api/reports/share/:shareId`.
+## Next (optional)
+- Real-key smoke test (LiveKit, Whisper, Anthropic). Only the mock paths have been tested end to end.
+- Add screenshots to the README. Rename the GitHub repo/folder to `chalk` (manual).
 
 ## Layout
-- `server/src`: config.ts (env + `mock` flags), db.ts, models/{User,Circle,Session,Report}, middleware/index.ts (requireAuth, validate(zod), HttpError, errorHandler), services/{identity,transcribe,reportGen,pipeline,access,sampleTranscript}, routes/{auth,sessions,reports}, scripts/{seed,seedData}
-- `eval/`: run.ts, samples/*.txt, manual_scores.csv → results.csv
-- Root npm workspaces: server, client, eval
-
-## API so far
-- POST /api/auth/signup, POST /api/auth/login, GET /api/auth/me
-- GET /api/sessions/:id; POST /api/sessions/:id/end (multipart `audio`, rate limit 5/10min/user) → 202 {reportId}
-- GET /api/reports/:id (member); GET /api/reports/share/:shareId (public, ready only); POST /api/reports/:id/retry
-- GET /api/health → {mock}
+- server/src: config, db, models/*, middleware/index, routes/{auth,circles,sessions,reports}, services/{identity,progress,access,livekit,transcribe,reportGen,pipeline,sampleTranscript}, scripts/{seed,seedData}
+- client/src: main (routes), lib/{api,auth,types,format,useInterval}, components/{ui,toast,AppShell,Logo,SubScores,Countdown}, pages/{Landing,Auth,Dashboard,Circle,Join,Room,Report,NotFound}
+- eval/run.ts
 
 ## Decisions
-- TypeScript server run with tsx (no build step). zod v4.
-- No MONGODB_URI → embedded mongod (mongodb-memory-server, persisted in server/.data); auto-seeds when empty. First run downloads mongod (~one-time).
-- Pipeline runs in-process (no queue). Report status pending→processing→ready/failed, `stage` = queued/transcribing/analyzing/done. Stuck reports resume on boot.
-- LLM: `client.beta.messages.create` with JSON-schema structured output from zod (`z.toJSONSchema`), effort medium, refusal handling, server-side fallback `fallbacks:"default"` (ANTHROPIC_FALLBACKS=off disables). Scores are clamped to 0-100, then validated with zod.
-- Auth is behind `IdentityProvider` (services/identity.ts) so SSO can replace it.
-- Mock report picks one of 3 variants from the session id. Sharing uses an unguessable `shareId`.
-- Membership checks are in services/access.ts `loadCircleFor`.
+- Design: ink #0B0B0C, a single lime accent #C8F169, Instrument Serif headings, Inter UI, JetBrains Mono numbers. No gradients or glows.
+- Teacher audio is recorded client-side (MediaRecorder on the LiveKit mic track); no Egress.
+- Pipeline runs in-process and resumes stuck reports on boot.
+- Embedded DB: fsync before stop plus SIGINT/SIGTERM handlers (otherwise writes are lost on Windows).
+- Room join uses an atomic `$addToSet` (StrictMode calls join twice).
+- LLM: beta.messages.create, JSON-schema output from zod, effort medium, refusal check, `fallbacks:"default"`.
 
 ## Mock vs real
-| Service | Mock when | Real when |
-|---|---|---|
-| DB | MONGODB_URI empty (embedded) | MONGODB_URI set |
-| Whisper | OPENAI_API_KEY empty → sample transcript | key set (whisper-1 verbose_json, segments) |
-| Report | ANTHROPIC_API_KEY empty → sample report | key set, model = ANTHROPIC_MODEL (default claude-opus-5-5) |
-| LiveKit | not built yet (phase 4) | |
-
-## Verified
-- tsc clean; server boots + auto-seeds; login + validation errors OK; pipeline end-to-end on temp DB (processing→ready, 2 follow-ups); eval prints MAE/within-10.
+DB (MONGODB_URI), LiveKit (3 vars), Whisper (OPENAI_API_KEY), Report (ANTHROPIC_API_KEY). Each one is mocked when its key is missing.
 
 ## Known issues
-- npm blocks install scripts (esbuild, mongodb-memory-server); both still work (mongod downloads on first use).
-- Seed script and running server share server/.data: stop the server before `npm run seed` in embedded mode.
+- Stop the dev server before `npm run seed` (both use server/.data).
+- A session stays "live" if everyone leaves without ending it.
 
 ## Run
 ```
-cd algocircles && npm install
-npm run dev -w server      # API :4000 (root `npm run dev` once client exists)
-npm run seed               # reset demo data (aisha|ben|chen@demo.dev / demo1234)
-npm run eval
+npm install && cp server/.env.example server/.env && npm run dev   # :5173 + :4000
+npm run seed | npm run eval | npm run build -w client
 ```

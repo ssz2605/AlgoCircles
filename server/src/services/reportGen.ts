@@ -144,6 +144,26 @@ export const MOCK_VARIANTS: ReportJson[] = [
   },
 ];
 
+export const MOCK_COIN_CHANGE: ReportJson = {
+  overall_score: 68,
+  scores: { approach: 82, edge_cases: 45, complexity: 78, clarity: 62 },
+  strengths: [
+    'Used a concrete counter-example (coins 1,3,4 for amount 6) to show why greedy fails before choosing DP.',
+    'Defined the state dp[i] precisely and gave the correct transition and base case.',
+    'Stated O(amount × coins) time and O(amount) space correctly.',
+  ],
+  gaps: [
+    { topic: 'Edge cases', what_was_missed: 'Did not discuss amount = 0, or coins larger than the amount.', suggestion: 'Walk through amount = 0 and a case where no coin fits, and say what dp returns.' },
+    { topic: 'Dry run', what_was_missed: 'No step-by-step table was filled in, so peers could not verify the transition.', suggestion: 'Fill dp[0..6] for the 1,3,4 example out loud.' },
+    { topic: 'Loop order', what_was_missed: 'Did not explain why iterating amounts in the outer loop is valid here (unlike counting combinations).', suggestion: 'Contrast with Coin Change II, where loop order changes the answer.' },
+  ],
+  follow_up_problems: [
+    { title: 'Coin Change II (LeetCode 518)', why: 'Same coins, but counting combinations makes the loop-order question unavoidable.' },
+    { title: 'Perfect Squares (LeetCode 279)', why: 'Identical min-coins structure with implicit coins: good transfer practice.' },
+  ],
+  confidence_note: 'Moderate confidence: the explanation is short and ends quickly, so some reasoning may have been left unsaid. This is a suggestion, not a final judgment.',
+};
+
 const mockGenerator: ReportGenerator = {
   async generate(_input, opts) {
     await new Promise((r) => setTimeout(r, 2000));

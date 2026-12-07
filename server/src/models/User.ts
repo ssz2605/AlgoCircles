@@ -6,8 +6,7 @@ const userSchema = new Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
     avatarColor: { type: String, default: '#8B5CF6' },
-    // For future SSO embedding (e.g. platform user id)
-    externalId: { type: String, index: true, sparse: true },
+    lastSeenAt: Date,
   },
   { timestamps: true },
 );

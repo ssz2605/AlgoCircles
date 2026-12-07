@@ -2,8 +2,8 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 
 /**
- * Auth boundary. Swap LocalJwtIdentity for an SSO provider (e.g. platform OIDC)
- * without touching routes: they only call issueToken/verifyToken.
+ * Auth boundary. Routes only call issueToken/verifyToken, so another provider (OAuth, OIDC)
+ * can replace LocalJwtIdentity without touching them.
  */
 export interface IdentityProvider {
   issueToken(userId: string): string;
