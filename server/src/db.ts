@@ -12,7 +12,7 @@ export async function connectDb() {
     const { MongoMemoryServer } = await import('mongodb-memory-server');
     fs.mkdirSync('.data', { recursive: true });
     mem = await MongoMemoryServer.create({ instance: { dbPath: '.data', storageEngine: 'wiredTiger' } });
-    uri = mem.getUri('chalk');
+    uri = mem.getUri('algocircles');
   }
   await mongoose.connect(uri);
   return uri;

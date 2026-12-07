@@ -18,8 +18,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!token.get()) return setReady(true);
     api<{ user: User }>('/auth/me').then((r) => setUser(r.user)).catch(() => token.set(null)).finally(() => setReady(true));
     const onLogout = () => setUser(null);
-    window.addEventListener('chalk:logout', onLogout);
-    return () => window.removeEventListener('chalk:logout', onLogout);
+    window.addEventListener('algocircles:logout', onLogout);
+    return () => window.removeEventListener('algocircles:logout', onLogout);
   }, []);
 
   const finish = (r: { token: string; user: User }) => { token.set(r.token); setUser(r.user); };

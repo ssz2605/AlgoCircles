@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'chalk.token';
+const TOKEN_KEY = 'algocircles.token';
 export const token = {
   get: () => localStorage.getItem(TOKEN_KEY),
   set: (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY)),
@@ -25,7 +25,7 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && t) { token.set(null); window.dispatchEvent(new Event('chalk:logout')); }
+    if (res.status === 401 && t) { token.set(null); window.dispatchEvent(new Event('algocircles:logout')); }
     throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`);
   }
   return data as T;

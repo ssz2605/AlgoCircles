@@ -1,10 +1,10 @@
-# chalk
+# AlgoCircles
 
 **Teach it back. Actually learn it.**
 
-Most of us have been there: you solve a LeetCode problem, the tests pass, you feel good, and then someone asks *why* it works and you go blank. Chalk is built around that moment. If you can explain a solution out loud to other people, you understand it. If you can't, you've found what you still need to learn.
+Most of us have been there: you solve a LeetCode problem, the tests pass, you feel good, and then someone asks *why* it works and you go blank. AlgoCircles is built around that moment. If you can explain a solution out loud to other people, you understand it. If you can't, you've found what you still need to learn.
 
-Chalk is a small study space for people learning data structures and algorithms. You and a few friends form a **circle**. Each session, one person **teaches back** a problem over a live voice call while the others listen and push back. When the call ends, the teacher gets an honest write-up of their explanation: what landed, what they skipped, and two problems to try next.
+AlgoCircles is a small study space for people learning data structures and algorithms. You and a few friends form a **circle**. Each session, one person **teaches back** a problem over a live voice call while the others listen and push back. When the call ends, the teacher gets an honest write-up of their explanation: what landed, what they skipped, and two problems to try next.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart LR
 | Report | Anthropic API, model from `ANTHROPIC_MODEL` (default `claude-opus-5-5`) |
 
 ```
-chalk/
+AlgoCircles/
 ├── client/    React app: landing, dashboard, circle, room, report
 ├── server/    Express API, models, report pipeline, seed script
 └── eval/      compare AI scores against your own scores
@@ -64,8 +64,8 @@ chalk/
 You need **Node 20+**. You don't need any API keys or a database.
 
 ```bash
-git clone https://github.com/ssz2605/AlgoCircles.git chalk
-cd chalk
+git clone https://github.com/ssz2605/AlgoCircles.git
+cd AlgoCircles
 npm install
 cp server/.env.example server/.env
 npm run dev
@@ -92,7 +92,7 @@ npm run build -w client
 
 ## Mock mode
 
-Each outside service turns on only when its keys are in `server/.env`. Until then, Chalk uses a realistic stand-in, so you can click through everything offline. `GET /api/health` shows which services are mocked.
+Each outside service turns on only when its keys are in `server/.env`. Until then, AlgoCircles uses a realistic stand-in, so you can click through everything offline. `GET /api/health` shows which services are mocked.
 
 | Service | Without keys (mock) | With keys (real) |
 |---|---|---|

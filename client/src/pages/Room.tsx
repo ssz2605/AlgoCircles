@@ -237,7 +237,7 @@ export default function Room() {
   const refresh = useCallback(() => api<Info>(`/sessions/${id}`).then(setInfo).catch((e) => setError(e.message)), [id]);
   useEffect(() => {
     api<Conn>(`/sessions/${id}/join`, { method: 'POST' }).then((c) => { setConn(c); refresh(); }).catch((e) => setError(e.message));
-    const bye = () => { if (!left.current) fetch(`/api/sessions/${id}/leave`, { method: 'POST', keepalive: true, headers: { Authorization: `Bearer ${localStorage.getItem('chalk.token')}` } }); };
+    const bye = () => { if (!left.current) fetch(`/api/sessions/${id}/leave`, { method: 'POST', keepalive: true, headers: { Authorization: `Bearer ${localStorage.getItem('algocircles.token')}` } }); };
     window.addEventListener('pagehide', bye);
     return () => { window.removeEventListener('pagehide', bye); };
   }, [id, refresh]);

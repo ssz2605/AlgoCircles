@@ -1,6 +1,6 @@
-# chalk: progress
+# AlgoCircles: progress
 
-Formerly "AlgoCircles". Renamed to **chalk**, with every reference to an external platform removed.
+A standalone study-circle app. No references to any external platform.
 
 ## Status: all 4 phases done
 1. [x] Server + mock pipeline + seed + eval
@@ -10,7 +10,7 @@ Formerly "AlgoCircles". Renamed to **chalk**, with every reference to an externa
 
 ## Next (optional)
 - Real-key smoke test (LiveKit, Whisper, Anthropic). Only the mock paths have been tested end to end.
-- Add screenshots to the README. Rename the GitHub repo/folder to `chalk` (manual).
+- Add screenshots to the README.
 
 ## Layout
 - server/src: config, db, models/*, middleware/index, routes/{auth,circles,sessions,reports}, services/{identity,progress,access,livekit,transcribe,reportGen,pipeline,sampleTranscript}, scripts/{seed,seedData}

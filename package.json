@@ -1,5 +1,5 @@
 {
-  "name": "chalk",
+  "name": "algocircles",
   "private": true,
   "workspaces": ["server", "client", "eval"],
   "scripts": {

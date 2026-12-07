@@ -158,7 +158,7 @@ export default function Landing() {
 
       <footer className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between text-xs text-faint">
-          <span>chalk · built for people who learn by explaining</span>
+          <span>AlgoCircles · built for people who learn by explaining</span>
           <span className="font-mono">v0.1</span>
         </div>
       </footer>

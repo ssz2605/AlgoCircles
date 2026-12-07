@@ -21,7 +21,7 @@ function Shell({ title, sub, children, foot }: { title: string; sub: string; chi
       <div className="hidden lg:flex relative border-l border-line dots items-center justify-center overflow-hidden">
         <blockquote className="max-w-md px-10">
           <p className="font-serif text-[40px] leading-[1.1]">“If you can’t explain it simply, you don’t understand it well enough.”</p>
-          <footer className="label mt-6">The whole idea behind chalk</footer>
+          <footer className="label mt-6">The whole idea behind AlgoCircles</footer>
         </blockquote>
       </div>
     </div>

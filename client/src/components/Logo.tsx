@@ -11,9 +11,9 @@ export function Mark({ size = 22 }: { size?: number }) {
 
 export default function Logo({ to = '/' }: { to?: string }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2 group" aria-label="Chalk home">
+    <Link to={to} className="inline-flex items-center gap-2 group" aria-label="AlgoCircles home">
       <Mark />
-      <span className="font-serif italic text-[26px] leading-none tracking-tight">chalk</span>
+      <span className="font-serif text-[24px] leading-none tracking-tight">Algo<em className="text-lime">Circles</em></span>
     </Link>
   );
 }
